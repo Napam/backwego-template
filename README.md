@@ -8,9 +8,16 @@ Live reload development loop is set up and ready to go.
 It's a base for hypermedia-driven applications, and pairs well with frameworks
 like [htmx](https://htmx.org/).
 
-Requirements:
+Setup: the default is [mise](https://mise.jdx.dev). [Activate it](https://mise.jdx.dev/getting-started.html#activate-mise)
+once, then `task dev` handles everything else.
 
-- [mise](https://mise.jdx.dev) for development environment setup - mise must be [activated](https://mise.jdx.dev/getting-started.html#activate-mise).
+<details>
+<summary>Already have your own Go, Bun, Task, and golangci-lint?</summary>
+
+Then skip mise. Install those four at the versions in `mise.toml` with whatever
+you use, remove the `mise install` step from `init`, and the rest runs from your
+`PATH`. Only `update.tools` expects mise.
+</details>
 
 ## Quickstart
 

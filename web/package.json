@@ -5,25 +5,25 @@
   "private": true,
   "dependencies": {
     "lit": "^3.3.3",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/cli": "^4.3.5",
-    "@types/bun": "^1.4.4",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
+    "@types/bun": "^1.4.5",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-better-tailwindcss": "^4.11.0",
-    "eslint-plugin-lit": "^2.3.1",
-    "eslint-plugin-wc": "^3.1.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
+    "eslint-plugin-lit": "^2.4.0",
+    "eslint-plugin-wc": "^3.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "ts-lit-plugin": "^2.0.2",
     "typescript": "^6.0.3",
     "typescript-7": "npm:typescript@^7.0.2",
-    "typescript-eslint": "^8.72.2"
+    "typescript-eslint": "^8.75.0"
   },
   "peerDependencies": {
     "typescript": "^6.0.3"
