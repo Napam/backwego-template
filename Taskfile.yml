@@ -145,7 +145,7 @@ tasks:
     desc: Build the production binary with embedded assets into ./bin/app
     cmds:
       - task: init.js
-      # the * glob spares web/static/.gitignore (go:embed's * skips dotfiles too)
+      # Keep web/static/.gitignore so go:embed has a match on a fresh checkout.
       - rm -rf web/static/*
       - task: build.go.assets
       - go build -ldflags="-s -w" -trimpath -o ./bin/app ./cmd/serve
@@ -169,14 +169,21 @@ tasks:
     cmds:
       - ENV=prod bun run build.ts
 
+  test:
+    desc: Run the go test suite
+    deps:
+      - gen.templ
+    cmds:
+      - go test ./...
+
   check:
-    desc: Run all checks (formatting, linting, compile)
+    desc: Run all checks (formatting, linting, tests, compile)
     deps:
       - check.go
       - check.web
 
   check.go:
-    desc: Go templ generate, lint and compile check (parallel)
+    desc: Go generate, test, lint and compile check (parallel)
     cmds:
       # regenerate so the build catches drift from the committed generated code
       - task: gen.templ
@@ -185,10 +192,12 @@ tasks:
         go tool templ fmt -fail . & p1=$!
         go build ./... & p2=$!
         golangci-lint run ./... & p3=$!
+        go test ./... & p4=$!
         ec=0
         wait $p1 || ec=$?
         wait $p2 || ec=$?
         wait $p3 || ec=$?
+        wait $p4 || ec=$?
         exit $ec
 
   check.web:

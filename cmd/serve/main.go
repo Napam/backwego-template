@@ -31,8 +31,6 @@ func main() {
 
 	logger.Info("Initializing backwegotemplate", slog.String("cwd", cwd))
 
-	router := chi.NewRouter()
-
 	dbConn, err := sql.Open("sqlite", "./data/sqlite.db")
 	if err != nil {
 		panic(err)
@@ -57,6 +55,30 @@ func main() {
 	}
 
 	queries := sqlc.New(dbConn)
+
+	router := newRouter(queries, logger)
+
+	logAttrs := []slog.Attr{
+		slog.String("address", env.Vars.Host+":"+env.Vars.Port),
+	}
+	if env.Vars.LiveReloadHost != "" && env.Vars.LiveReloadPort != "" {
+		logAttrs = append(logAttrs, slog.String(
+			"live_reload_address",
+			env.Vars.LiveReloadHost+":"+env.Vars.LiveReloadPort+" (you have to use 'task dev' for this to work)",
+		))
+	}
+	logger.LogAttrs(context.Background(), slog.LevelInfo, "Server running", logAttrs...)
+	err = http.ListenAndServe(env.Vars.Host+":"+env.Vars.Port, router)
+	if err != nil {
+		logger.Error("Server did not exit cleanly", slog.Any("error", err))
+		os.Exit(1)
+	}
+}
+
+// newRouter wires the HTTP handlers. Queries are passed in so tests can point
+// the routes at a temporary database.
+func newRouter(queries *sqlc.Queries, logger *slog.Logger) http.Handler {
+	router := chi.NewRouter()
 
 	backwegotemplate.SetupStatic(router)
 
@@ -95,19 +117,5 @@ func main() {
 		logger.Info("Deleted user", slog.Int64("id", id))
 	})
 
-	logAttrs := []slog.Attr{
-		slog.String("address", env.Vars.Host+":"+env.Vars.Port),
-	}
-	if env.Vars.LiveReloadHost != "" && env.Vars.LiveReloadPort != "" {
-		logAttrs = append(logAttrs, slog.String(
-			"live_reload_address",
-			env.Vars.LiveReloadHost+":"+env.Vars.LiveReloadPort+" (you have to use 'task dev' for this to work)",
-		))
-	}
-	logger.LogAttrs(context.Background(), slog.LevelInfo, "Server running", logAttrs...)
-	err = http.ListenAndServe(env.Vars.Host+":"+env.Vars.Port, router)
-	if err != nil {
-		logger.Error("Server did not exit cleanly", slog.Any("error", err))
-		os.Exit(1)
-	}
+	return router
 }
