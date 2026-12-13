@@ -158,7 +158,8 @@ URL in production (see below), so it works for `src`, `href`, and inline
 Migrations live in `db/migrations/` (goose format), queries in
 `db/queries/*.sql` (sqlc format). To change the schema:
 
-1. Add a migration file to `db/migrations/` (e.g. `20240101120000_add_posts.sql`)
+1. Add a migration file to `db/migrations/`, numbered in sequence
+   (e.g. `000002_add_posts.sql` after the existing `000001_init.sql`)
 2. `task db.migrate` applies it to your local `data/sqlite.db`
 3. Add or update queries in `db/queries/`
 4. `task gen.db` regenerates type-safe Go code into `db/generated/sqlc/`;
