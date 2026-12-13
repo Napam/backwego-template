@@ -71,7 +71,7 @@ and redirects back. No client-side JS required. Web components enhance where
 needed.
 
 To add a page, follow [`web/pages/root.templ`](web/pages/root.templ). Add a route
-in `newRouter` in [`cmd/serve/main.go`](cmd/serve/main.go) and call the page's
+in `main` in [`cmd/serve/main.go`](cmd/serve/main.go) and call the page's
 `Render(r.Context(), w)` method from the handler.
 
 - Production builds embed web assets and migrations into the binary; dev mode
@@ -175,9 +175,8 @@ formatting, lint, compilation, type checking, and a web bundle build.
 `task check`; if mise is not activated, use `mise exec -- git push` so the
 hook has the tools on `PATH`.
 
-The Go tests boot the real routes on a temporary SQLite database, so handlers,
-templ rendering and sqlc queries are tested together. `cmd/serve/main_test.go`
-is the pattern to copy for new routes. `task test` runs the suite on its own.
+Run `task test` to generate templ code and run the Go test suite on its own.
+Add tests alongside the Go code they cover.
 
 ## What next
 
@@ -205,7 +204,7 @@ You may want to:
 ├── bin                 build output, gitignored
 │
 ├── cmd
-│   └── serve           go entrypoint, routes and route tests
+│   └── serve           go entrypoint and routes
 │
 ├── data                runtime sqlite data (gitignored inside)
 │

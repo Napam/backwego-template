@@ -1,7 +1,7 @@
 # Agent guide
 
 See [README.md](README.md) for setup and layout. [Taskfile.yml](Taskfile.yml) is
-the command reference. Use `mise exec -- task ...` if Task is outside `PATH`.
+the command reference.
 
 ## Commands
 
@@ -30,6 +30,5 @@ the command reference. Use `mise exec -- task ...` if Task is outside `PATH`.
   the shared bundle already registered them. Utility imports duplicate code.
 - Put SVG icons in `web/lib/web-components/icons/`. Prefer Tailwind utilities;
   use `twJoin` for class joins and `twMerge` when classes conflict.
-- Handle query errors. Test Go behavior changes alongside the code; use
-  `cmd/serve/main_test.go` as the route test example.
+- Handle query errors. Test Go behavior changes alongside the code.
 - Use short, lowercase, imperative commit subjects.
